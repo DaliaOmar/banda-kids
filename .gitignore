@@ -1,0 +1,19 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated files
+**/node_modules/
+**/.next/
+**/dist/
+*.log
+
+# Runtime-only files
+logs/
+admin/uploads/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

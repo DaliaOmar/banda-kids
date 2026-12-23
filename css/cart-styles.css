@@ -1,0 +1,313 @@
+/* تحسينات عرض السلة على الموبايل */
+/* ==========================================
+   إصلاح شامل لعرض عدد السلة على الموبايل
+   ========================================== */
+
+/* الأسلوب الأساسي - يعمل على الجميع */
+.icon-header-noti {
+    position: relative !important;
+}
+
+/* عرض العدد باستخدام data-notify */
+.icon-header-noti[data-notify]::before {
+    content: attr(data-notify) !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -10px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background-color: #6c7ae0 !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px !important;
+    line-height: 1 !important;
+    z-index: 1000 !important;
+    font-family: Arial, sans-serif !important;
+}
+
+/* إخفاء عندما العدد = 0 */
+.icon-header-noti[data-notify="0"]::before {
+    display: none !important;
+}
+
+/* ==========================================
+   تخصيص للموبايل
+   ========================================== */
+@media (max-width: 991px) {
+    /* أيقونة السلة في الموبايل */
+    .wrap-header-mobile .icon-header-noti {
+        position: relative !important;
+    }
+    
+    .wrap-header-mobile .icon-header-noti[data-notify]::before {
+        content: attr(data-notify) !important;
+        position: absolute !important;
+        top: -6px !important;
+        right: -8px !important;
+        min-width: 17px !important;
+        height: 17px !important;
+        border-radius: 50% !important;
+        background-color: #6c7ae0 !important;
+        color: #ffffff !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 2px !important;
+        line-height: 1 !important;
+        z-index: 1000 !important;
+        font-family: Arial, sans-serif !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+    }
+    
+    /* إخفاء عندما العدد = 0 */
+    .wrap-header-mobile .icon-header-noti[data-notify="0"]::before {
+        display: none !important;
+    }
+    
+    /* التأكد من أن الأيقونة نفسها مرئية */
+    .wrap-header-mobile .icon-header-noti i {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+}
+
+/* ==========================================
+   أسلوب بديل باستخدام ::after بدلاً من ::before
+   ========================================== */
+.icon-header-noti[data-notify]::after {
+    content: attr(data-notify) !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -10px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background-color: #6c7ae0 !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px !important;
+    line-height: 1 !important;
+    z-index: 999 !important;
+}
+
+.icon-header-noti[data-notify="0"]::after {
+    display: none !important;
+}
+
+@media (max-width: 991px) {
+    .wrap-header-mobile .icon-header-noti[data-notify]::after {
+        top: -6px !important;
+        right: -8px !important;
+        min-width: 17px !important;
+        height: 17px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* ==========================================
+   تأكد من أن الأيقونة مرئية بشكل صحيح
+   ========================================== */
+.wrap-icon-header {
+    position: relative !important;
+}
+
+.icon-header-item {
+    position: relative !important;
+}
+
+/* ==========================================
+   حل بديل باستخدام class إضافية
+   ========================================== */
+.icon-header-noti.has-items::before {
+    display: flex !important;
+}
+
+/* ==========================================
+   تنسيق إضافي للتوافق
+   ========================================== */
+.js-show-cart {
+    position: relative !important;
+}
+
+.js-show-cart[data-notify]::before,
+.js-show-cart[data-notify]::after {
+    content: attr(data-notify) !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -10px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background-color: #6c7ae0 !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1000 !important;
+}
+
+.js-show-cart[data-notify="0"]::before,
+.js-show-cart[data-notify="0"]::after {
+    display: none !important;
+}
+/* تأثير بصري عند إضافة منتج */
+.icon-header-noti.has-items:after {
+    animation: cartBounce 0.5s ease;
+}
+
+@keyframes cartBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* تحسينات للموبايل */
+@media (max-width: 768px) {
+    .icon-header-noti[data-notify]:after {
+        top: -6px;
+        right: -8px;
+        min-width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+    
+    /* تحسين عرض الإشعارات على الموبايل */
+    .cart-notification {
+        position: fixed !important;
+        top: 80px !important;
+        right: 10px !important;
+        left: 10px !important;
+        max-width: calc(100% - 20px) !important;
+        z-index: 99999 !important;
+    }
+    
+    .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .notification-content i {
+        font-size: 20px;
+    }
+}
+
+/* تحسين عرض السلة المنسدلة */
+.header-cart {
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
+.header-cart-wrapitem {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .header-cart {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .header-cart-wrapitem {
+        max-height: 50vh;
+    }
+}
+
+/* تحسين عرض عناصر السلة */
+.header-cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.header-cart-item-img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.header-cart-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.header-cart-item-txt {
+    flex: 1;
+    padding: 0 15px;
+}
+
+.header-cart-item-name {
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.header-cart-item-info {
+    font-size: 13px;
+    color: #666;
+}
+
+.btn-remove-cart {
+    padding: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-remove-cart:hover {
+    color: #ff4444 !important;
+    transform: scale(1.1);
+}
+
+/* زر السلة نفسه */
+.js-show-cart {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.js-show-cart:hover {
+    transform: scale(1.1);
+}
+
+/* تحسين عرض المجموع */
+.header-cart-total {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 2px solid #e6e6e6;
+}
+
+/* تحسين أزرار السلة */
+.header-cart-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 15px 20px;
+}
+
+.header-cart-buttons a {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    color: white;
+}
+
+@media (max-width: 576px) {
+    .header-cart-buttons a {
+        flex: 1 1 100%;
+        margin: 5px 0 !important;
+    }
+}
