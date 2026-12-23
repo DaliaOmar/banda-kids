@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: banda-kids
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    envVars:
+      - key: BANDA_SITE_URL
+        sync: false
+      - key: BANDA_DB_HOST
+        sync: false
+      - key: BANDA_DB_PORT
+        value: "3306"
+      - key: BANDA_DB_NAME
+        sync: false
+      - key: BANDA_DB_USER
+        sync: false
+      - key: BANDA_DB_PASSWORD
+        sync: false
+      - key: BANDA_ADMIN_USERNAME
+        sync: false
+      - key: BANDA_ADMIN_PASSWORD_HASH
+        sync: false
+      - key: BANDA_ENCRYPTION_KEY
+        sync: false
+      - key: BANDA_COOKIE_SECURE
+        value: "1"

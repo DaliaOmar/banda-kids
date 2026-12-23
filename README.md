@@ -25,3 +25,7 @@ Do not commit real passwords, database credentials, or encryption keys. Admin lo
 - Keep `uploads/` writable by the web server if product images are uploaded through the admin.
 - Configure courier delivery prices outside the code because courier fees can change.
 - Run the PHP lint and JavaScript checks before publishing.
+
+## Render deployment
+
+The repository includes `Dockerfile`, `render.yaml`, and `health.php` for Render. Create a Render Web Service from this repository and choose the Docker runtime, or use **Blueprint** so Render reads `render.yaml`. Configure the database environment variables with the internal MySQL service hostname and port; do not put credentials in GitHub. Render filesystems are ephemeral by default, so attach persistent storage or use external object storage before enabling product-image uploads in production.
